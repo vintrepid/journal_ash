@@ -78,11 +78,11 @@ def deps do
 end
 ```
 
-JournalAsh requires Ash 3.33 or later. Its OTP dependency remains `:ash`, and
+JournalAsh requires Ash 3.42.1 or later. Its OTP dependency remains `:ash`, and
 the same suite is exercised against upstream Ash and AshLotus's
 upstream-tracking `ash_lotus_core` fork.
 
-Ash 3.33 and later requires a string-length counting policy in the host config:
+Configure Ash’s string-length counting policy in the host config:
 
 ```elixir
 config :ash, default_string_length_count: :codepoints

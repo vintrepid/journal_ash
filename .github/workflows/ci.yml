@@ -18,7 +18,7 @@ jobs:
           - profile: minimum
             otp: "27"
             elixir: "1.17"
-            ash-version: "3.33.0"
+            ash-version: "3.42.1"
             ash-git: ""
             ash-ref: ""
           - profile: current
@@ -50,13 +50,17 @@ jobs:
             _build
           key: ${{ runner.os }}-${{ matrix.profile }}-mix-${{ hashFiles('**/mix.lock') }}
       - if: matrix.profile == 'current'
+        id: update
         run: mix deps.update --all
       - if: matrix.profile != 'current'
+        id: fetch
         run: mix deps.get
-      - run: mix hex.audit
       - run: mix format --check-formatted
       - run: mix compile --warnings-as-errors
       - run: mix test
       - run: mix docs
       - if: matrix.profile == 'current'
         run: mix hex.build
+      - name: Audit resolved dependencies
+        if: ${{ !cancelled() && (steps.update.outcome == 'success' || steps.fetch.outcome == 'success') }}
+        run: mix hex.audit
